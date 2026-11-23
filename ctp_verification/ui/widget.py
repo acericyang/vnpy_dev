@@ -815,7 +815,11 @@ class LogCenterPanel(QtWidgets.QWidget):
             return
 
         dates: list = sorted(
-            [path.stem.replace("vt_", "") for path in log_dir.glob("vt_*.log")],
+            {
+                path.stem.replace("vt_", "").replace("client_ywbfuture_", "")
+                for path in log_dir.glob("*.log")
+                if path.stem.startswith(("vt_", "client_ywbfuture_"))
+            },
             reverse=True,
         )
         for date in dates:
@@ -833,7 +837,10 @@ class LogCenterPanel(QtWidgets.QWidget):
             QtWidgets.QMessageBox.warning(self, "日志中心", "日期列表为空（未扫描到日志文件）")
             return
 
-        log_path: Path = get_folder_path("log").joinpath(f"vt_{date}.log")
+        log_dir: Path = get_folder_path("log")
+        log_path: Path = log_dir.joinpath(f"client_ywbfuture_{date}.log")
+        if not log_path.exists():
+            log_path = log_dir.joinpath(f"vt_{date}.log")
         if not log_path.exists():
             QtWidgets.QMessageBox.warning(self, "日志中心", "日志文件不存在")
             return
