@@ -21,6 +21,8 @@ from vnpy_ctp import CtpGateway
 # from vnpy_rohon import RohonGateway
 # from vnpy_tts import TtsGateway
 
+from ctp_verification import CtrMonitorApp
+
 # from vnpy_paperaccount import PaperAccountApp
 from vnpy_ctastrategy import CtaStrategyApp
 from vnpy_ctabacktester import CtaBacktesterApp
@@ -33,7 +35,7 @@ from vnpy_ctabacktester import CtaBacktesterApp
 # from vnpy_rpcservice import RpcServiceApp
 # from vnpy_excelrtd import ExcelRtdApp
 from vnpy_datamanager import DataManagerApp
-# from vnpy_datarecorder import DataRecorderApp
+from vnpy_datarecorder import DataRecorderApp
 # from vnpy_riskmanager import RiskManagerApp
 # from vnpy_webtrader import WebTraderApp
 # from vnpy_portfoliomanager import PortfolioManagerApp
@@ -66,6 +68,7 @@ def main():
     # main_engine.add_gateway(TtsGateway)
 
     # main_engine.add_app(PaperAccountApp)
+    main_engine.add_app(CtrMonitorApp)       # 程序化交易监控（必须第一个加载）
     main_engine.add_app(CtaStrategyApp)
     main_engine.add_app(CtaBacktesterApp)
     # main_engine.add_app(SpreadTradingApp)
@@ -77,7 +80,7 @@ def main():
     # main_engine.add_app(RpcServiceApp)
     # main_engine.add_app(ExcelRtdApp)
     main_engine.add_app(DataManagerApp)
-    # main_engine.add_app(DataRecorderApp)
+    main_engine.add_app(DataRecorderApp)     # 数据记录（挂机录制行情供回测）
     # main_engine.add_app(RiskManagerApp)
     # main_engine.add_app(WebTraderApp)
     # main_engine.add_app(PortfolioManagerApp)
